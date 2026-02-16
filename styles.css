@@ -1,0 +1,622 @@
+/* ===== BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #e63946;
+    --primary-dark: #c1121f;
+    --bg-dark: #1a1a2e;
+    --bg-card: #16213e;
+    --bg-card-alt: #0f3460;
+    --text: #edf2f4;
+    --text-muted: #8d99ae;
+    --accent-front: #e76f51;
+    --accent-side: #2a9d8f;
+    --accent-rear: #6c63ff;
+    --protein-color: #e63946;
+    --carb-color: #f4a261;
+    --fat-color: #2a9d8f;
+    --border-radius: 12px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+    background: linear-gradient(135deg, var(--bg-dark), var(--bg-card));
+    border-bottom: 2px solid var(--primary);
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 0.25rem;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--bg-card);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--text-muted);
+    padding: 0.5rem 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.nav-btn:hover {
+    color: var(--text);
+    border-color: var(--primary);
+}
+
+.nav-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+    display: none;
+    padding: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+.section-desc {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+/* ===== DASHBOARD STATS ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-card h3 {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: block;
+}
+
+.stat-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+/* ===== MACRO BAR ===== */
+.macro-bar-container {
+    margin-top: 1rem;
+}
+
+.macro-bar {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 40px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.macro-fill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.protein-fill { background: var(--protein-color); }
+.carb-fill { background: var(--carb-color); }
+.fat-fill { background: var(--fat-color); }
+
+/* ===== INFO / TIP CARDS ===== */
+.info-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-card h3 {
+    margin-bottom: 0.75rem;
+    color: var(--primary);
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-card li {
+    padding: 0.5rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.info-card li::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.tip-card {
+    border-left: 4px solid var(--primary);
+}
+
+/* ===== EXERCISE SECTION ===== */
+.muscle-group {
+    margin-bottom: 2rem;
+}
+
+.muscle-header {
+    padding: 1.25rem;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    border-left: 5px solid;
+}
+
+.muscle-header h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+}
+
+.muscle-header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.front-delt {
+    background: rgba(231, 111, 81, 0.15);
+    border-left-color: var(--accent-front);
+}
+
+.side-delt {
+    background: rgba(42, 157, 143, 0.15);
+    border-left-color: var(--accent-side);
+}
+
+.rear-delt {
+    background: rgba(108, 99, 255, 0.15);
+    border-left-color: var(--accent-rear);
+}
+
+.exercise-list {
+    background: var(--bg-card);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    padding: 0.5rem;
+}
+
+.exercise-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.2s;
+}
+
+.exercise-item:last-child {
+    border-bottom: none;
+}
+
+.exercise-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.exercise-info h4 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.exercise-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.exercise-badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge-compound {
+    background: rgba(230, 57, 70, 0.2);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.badge-isolation {
+    background: rgba(42, 157, 143, 0.2);
+    color: var(--accent-side);
+    border: 1px solid var(--accent-side);
+}
+
+/* ===== NUTRITION CALCULATOR ===== */
+.calculator-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.calculator-card h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.calc-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-dark);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--text-muted);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    transition: all 0.3s;
+}
+
+.secondary-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ===== MACRO RESULTS ===== */
+.results-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.results-card h3 {
+    margin-bottom: 0.25rem;
+}
+
+.results-card .note {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.macro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.macro-card {
+    text-align: center;
+    padding: 1.25rem;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.macro-card.calories { background: linear-gradient(135deg, rgba(230,57,70,0.15), rgba(230,57,70,0.05)); }
+.macro-card.protein { background: linear-gradient(135deg, rgba(230,57,70,0.25), rgba(230,57,70,0.1)); }
+.macro-card.carbs { background: linear-gradient(135deg, rgba(244,162,97,0.2), rgba(244,162,97,0.05)); }
+.macro-card.fats { background: linear-gradient(135deg, rgba(42,157,143,0.2), rgba(42,157,143,0.05)); }
+
+.macro-label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.macro-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.macro-card.calories .macro-value { color: var(--primary); }
+.macro-card.protein .macro-value { color: var(--protein-color); }
+.macro-card.carbs .macro-value { color: var(--carb-color); }
+.macro-card.fats .macro-value { color: var(--fat-color); }
+
+.macro-unit {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+}
+
+/* ===== SCHEDULE ===== */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.day-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.2s;
+}
+
+.day-card:hover {
+    transform: translateY(-2px);
+}
+
+.day-card.rest-day {
+    opacity: 0.6;
+}
+
+.day-card.shoulder-day {
+    border-left: 4px solid var(--primary);
+}
+
+.day-name {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.day-focus {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.day-exercises {
+    list-style: none;
+    padding: 0;
+}
+
+.day-exercises li {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding: 0.2rem 0;
+}
+
+/* ===== TRACKER ===== */
+.tracker-form {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tracker-form h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    min-width: 80px;
+}
+
+.tracker-history {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tracker-history h3 {
+    margin-bottom: 1rem;
+}
+
+.empty-state {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 2rem;
+    font-style: italic;
+}
+
+.history-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.history-entry:last-of-type {
+    border-bottom: none;
+}
+
+.history-exercise {
+    font-weight: 600;
+}
+
+.history-details {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.history-date {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.delete-entry {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    transition: color 0.2s;
+}
+
+.delete-entry:hover {
+    color: var(--primary);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 2rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .macro-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 0.3rem;
+    }
+
+    .nav-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}

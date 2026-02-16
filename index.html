@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoulder Builder Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Shoulder Builder Pro</h1>
+        <p class="subtitle">Build Massive 3D Shoulders</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="exercises">Exercises</button>
+        <button class="nav-btn" data-section="nutrition">Nutrition</button>
+        <button class="nav-btn" data-section="schedule">Schedule</button>
+        <button class="nav-btn" data-section="tracker">Tracker</button>
+    </nav>
+
+    <main>
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section active">
+            <h2>Your Muscle-Building Dashboard</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Workout Days</h3>
+                    <span class="stat-number">4-5</span>
+                    <p>days per week</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Daily Calories</h3>
+                    <span class="stat-number" id="dash-calories">2,800</span>
+                    <p>kcal target</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Protein</h3>
+                    <span class="stat-number" id="dash-protein">180g</span>
+                    <p>per day</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Shoulder Sessions</h3>
+                    <span class="stat-number">2</span>
+                    <p>per week</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Quick Nutrition Overview</h3>
+                <div class="macro-bar-container">
+                    <div class="macro-bar">
+                        <div class="macro-fill protein-fill" style="width: 30%">Protein 30%</div>
+                        <div class="macro-fill carb-fill" style="width: 45%">Carbs 45%</div>
+                        <div class="macro-fill fat-fill" style="width: 25%">Fats 25%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXERCISES -->
+        <section id="exercises" class="section">
+            <h2>Shoulder Exercises by Muscle Group</h2>
+
+            <div class="muscle-group">
+                <div class="muscle-header front-delt">
+                    <h3>Front Deltoids (Anterior)</h3>
+                    <p>Responsible for shoulder flexion and forward pressing movements</p>
+                </div>
+                <div class="exercise-list" id="front-exercises">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="muscle-group">
+                <div class="muscle-header side-delt">
+                    <h3>Side Deltoids (Lateral)</h3>
+                    <p>Responsible for shoulder abduction - gives you wider, broader shoulders</p>
+                </div>
+                <div class="exercise-list" id="side-exercises">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="muscle-group">
+                <div class="muscle-header rear-delt">
+                    <h3>Rear Deltoids (Posterior)</h3>
+                    <p>Responsible for shoulder extension - gives you rounder, 3D shoulders</p>
+                </div>
+                <div class="exercise-list" id="rear-exercises">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="info-card tip-card">
+                <h3>Training Tips</h3>
+                <ul>
+                    <li>Start with rear delts first - they're typically the weakest</li>
+                    <li>Train side and rear delts 2x per week with direct isolation work</li>
+                    <li>Use controlled form - avoid swinging on lateral raises</li>
+                    <li>Aim for 3-8 sets per delt head per workout</li>
+                    <li>Front delts get hit hard in pressing/bench movements, so don't overtrain them</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- NUTRITION -->
+        <section id="nutrition" class="section">
+            <h2>Nutrition for Muscle Growth</h2>
+
+            <div class="calculator-card">
+                <h3>Personalize Your Nutrition</h3>
+                <div class="calc-form">
+                    <div class="form-group">
+                        <label for="bodyweight">Body Weight (lbs)</label>
+                        <input type="number" id="bodyweight" value="180" min="100" max="400">
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-level">Activity Level</label>
+                        <select id="activity-level">
+                            <option value="14">Lightly Active (desk job, 3x/week gym)</option>
+                            <option value="16" selected>Moderately Active (active job or 4-5x/week gym)</option>
+                            <option value="18">Very Active (physical job + daily training)</option>
+                        </select>
+                    </div>
+                    <button id="calc-btn" class="primary-btn">Calculate My Macros</button>
+                </div>
+            </div>
+
+            <div class="results-card" id="nutrition-results">
+                <h3>Your Daily Targets for Muscle Gain</h3>
+                <p class="note">Based on a ~15% caloric surplus for lean muscle growth</p>
+                <div class="macro-grid">
+                    <div class="macro-card calories">
+                        <span class="macro-label">Calories</span>
+                        <span class="macro-value" id="cal-target">3,312</span>
+                        <span class="macro-unit">kcal/day</span>
+                    </div>
+                    <div class="macro-card protein">
+                        <span class="macro-label">Protein</span>
+                        <span class="macro-value" id="protein-target">180</span>
+                        <span class="macro-unit">grams/day (1g per lb)</span>
+                    </div>
+                    <div class="macro-card carbs">
+                        <span class="macro-label">Carbs</span>
+                        <span class="macro-value" id="carb-target">414</span>
+                        <span class="macro-unit">grams/day (50% of cals)</span>
+                    </div>
+                    <div class="macro-card fats">
+                        <span class="macro-label">Fats</span>
+                        <span class="macro-value" id="fat-target">92</span>
+                        <span class="macro-unit">grams/day (25% of cals)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Nutrition Guidelines</h3>
+                <ul>
+                    <li><strong>Protein (1g per lb bodyweight):</strong> Essential for muscle repair and growth. Aim for 1.0-1.2g per pound of body weight.</li>
+                    <li><strong>Carbohydrates (45-50% of calories):</strong> Your body's primary fuel source for intense training. Powers your workouts and recovery.</li>
+                    <li><strong>Fats (20-30% of calories):</strong> Supports testosterone and growth hormone production, critical for muscle repair and metabolism.</li>
+                    <li><strong>Caloric surplus (~15%):</strong> You need to eat above maintenance to build muscle. A moderate surplus minimizes fat gain.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SCHEDULE -->
+        <section id="schedule" class="section">
+            <h2>Weekly Workout Schedule</h2>
+            <p class="section-desc">Train 4-5 days per week. Hit shoulders directly 2x per week for optimal growth.</p>
+
+            <div class="schedule-grid" id="schedule-grid">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="info-card">
+                <h3>Why This Split?</h3>
+                <ul>
+                    <li>Shoulders are trained 2x/week for maximum hypertrophy</li>
+                    <li>48-72 hours of rest between shoulder sessions for recovery</li>
+                    <li>Compound lifts (bench, rows) also stimulate shoulder muscles indirectly</li>
+                    <li>Rest days are essential for muscle growth - muscles grow during recovery</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TRACKER -->
+        <section id="tracker" class="section">
+            <h2>Workout Tracker</h2>
+
+            <div class="tracker-form">
+                <h3>Log a Workout</h3>
+                <div class="form-group">
+                    <label for="track-date">Date</label>
+                    <input type="date" id="track-date">
+                </div>
+                <div class="form-group">
+                    <label for="track-exercise">Exercise</label>
+                    <select id="track-exercise">
+                        <optgroup label="Front Delts">
+                            <option>Overhead Press (Barbell)</option>
+                            <option>Dumbbell Shoulder Press</option>
+                            <option>Arnold Press</option>
+                            <option>Front Raises (Dumbbell)</option>
+                            <option>Cable Front Raise</option>
+                        </optgroup>
+                        <optgroup label="Side Delts">
+                            <option>Lateral Raises (Dumbbell)</option>
+                            <option>Cable Lateral Raises</option>
+                            <option>Machine Lateral Raises</option>
+                            <option>Upright Rows</option>
+                        </optgroup>
+                        <optgroup label="Rear Delts">
+                            <option>Face Pulls</option>
+                            <option>Rear Delt Fly (Bent-Over)</option>
+                            <option>Seated Rear Lateral Raise</option>
+                            <option>45-Degree Incline Row</option>
+                            <option>Reverse Pec Deck</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="track-sets">Sets</label>
+                        <input type="number" id="track-sets" value="3" min="1" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="track-reps">Reps</label>
+                        <input type="number" id="track-reps" value="12" min="1" max="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="track-weight">Weight (lbs)</label>
+                        <input type="number" id="track-weight" value="25" min="0" max="1000">
+                    </div>
+                </div>
+                <button id="log-btn" class="primary-btn">Log Workout</button>
+            </div>
+
+            <div class="tracker-history">
+                <h3>Workout History</h3>
+                <div id="history-list">
+                    <p class="empty-state">No workouts logged yet. Start tracking above!</p>
+                </div>
+                <button id="clear-history-btn" class="secondary-btn" style="display:none;">Clear History</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Shoulder Builder Pro | Built for Gains</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
